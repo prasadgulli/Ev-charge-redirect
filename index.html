@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bharat Charge - Smart Redirect</title>
+    <script>
+        window.onload = function() {
+            // Extracts the specific station/port ID from the QR link (e.g. ?id=MSEV-DC-240-1)
+            const urlParams = new URLSearchParams(window.location.search);
+            const stationId = urlParams.get('id') || 'MSEV-DC-240-1';
+
+            // 1. Your app's custom scheme to open the app directly to the charging page
+            // (Make sure to verify this scheme with your app developer)
+            const appDeepLink = "bharatcharge://charging?id=" + stationId;
+
+            // 2. Fallback web page if the app is not installed
+            const installWebPage = "https://bharatcharge.in/app/";
+
+            const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+
+            // Step 1: Try to launch the app via deep link
+            window.location.href = appDeepLink;
+
+            // Step 2: Fallback Timer 
+            // If app is installed, it opens instantly and leaves this page.
+            // If NOT installed, the browser stays open and redirects to your app install page after 1.2 seconds.
+            setTimeout(function() {
+                window.location.href = installWebPage;
+            }, 1200);
+        };
+    </script>
+</head>
+<body>
+    <div style="text-align:center; margin-top:30vh; font-family:sans-serif;">
+        <h2>⚡ Connecting to Bharat Charge...</h2>
+        <p>Opening app or redirecting to the download page...</p>
+    </div>
+</body>
+</html>
